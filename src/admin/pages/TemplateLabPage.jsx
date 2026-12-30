@@ -5,6 +5,7 @@ import { ArrowLeftOutlined, RedoOutlined } from "@ant-design/icons";
 import { mergeBoundValues } from "../../../gift-core/index.js";
 import { getTemplate, listTemplates } from "../../engine/registry.js";
 import { adminApi, errorMessage } from "../api.js";
+import { EmptyState } from "../components/ui.jsx";
 import DevicePreview, { DEVICES } from "../components/DevicePreview.jsx";
 
 const LAB_DEVICES = ["mobile-sm", "mobile", "mobile-land", "tablet", "desktop"];
@@ -52,12 +53,16 @@ export default function TemplateLabPage() {
     }
   };
 
-  if (!template) return <div className="adm-root adm-page">Plantilla no encontrada.</div>;
+  if (!template) return (
+    <div className="adm-root adm-page">
+      <EmptyState icon="!" title="Plantilla no encontrada" action={<Link to="/admin/templates"><Button>Volver a plantillas</Button></Link>} />
+    </div>
+  );
 
   return (
     <div className="adm-root" style={{ minHeight: "100dvh" }}>
       <header className="adm-editor__top" style={{ position: "sticky", top: 0, zIndex: 20, flexWrap: "wrap" }}>
-        <Link to="/admin/templates" className="adm-editor__back">
+        <Link to="/admin/templates" className="adm-editor__back" aria-label="Volver a plantillas">
           <ArrowLeftOutlined /> <span>Plantillas</span>
         </Link>
         <strong style={{ marginRight: "auto" }}>Laboratorio responsive</strong>

@@ -17,7 +17,7 @@ export default function GiftPreviewPage() {
   if (editor.loadError) {
     return (
       <div className="adm-root adm-page">
-        <EmptyState icon="!" title="No pudimos abrir el regalo" text={editor.loadError.message} />
+        <EmptyState icon="!" title="No pudimos abrir el regalo" text={editor.loadError.message} action={<Link to="/admin/gifts"><Button>Volver a regalos</Button></Link>} />
       </div>
     );
   }
@@ -26,7 +26,7 @@ export default function GiftPreviewPage() {
   return (
     <div className="adm-root adm-editor">
       <header className="adm-editor__top">
-        <Link to={`/admin/gifts/${id}`} className="adm-editor__back">
+        <Link to={`/admin/gifts/${id}`} className="adm-editor__back" aria-label="Volver al editor">
           <ArrowLeftOutlined /> <span>Editor</span>
         </Link>
         <div className="adm-editor__title">
@@ -34,8 +34,8 @@ export default function GiftPreviewPage() {
           <StatusBadge status={editor.gift.status} />
         </div>
         {editor.gift.status === "published" && (
-          <Button icon={<ExportOutlined />} href={giftUrl(editor.gift.slug)} target="_blank" rel="noreferrer">
-            Abrir link público
+          <Button icon={<ExportOutlined />} href={giftUrl(editor.gift.slug)} target="_blank" rel="noreferrer" aria-label="Abrir link público">
+            <span className="adm-editor__desktop-only">Abrir link público</span>
           </Button>
         )}
       </header>

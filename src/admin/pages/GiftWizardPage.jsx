@@ -68,6 +68,18 @@ export default function GiftWizardPage() {
     window.scrollTo({ top: 0 });
   };
 
+  // Regreso arriba en todos los pasos: en móvil el botón de abajo queda tras una lista larga.
+  const stepLink = (name) => {
+    const next = new URLSearchParams(params);
+    next.set("step", name);
+    return `/admin/gifts/new?${next}`;
+  };
+  const back = {
+    collection: { to: "/admin/gifts", label: "Regalos" },
+    template: { to: stepLink("collection"), label: "Colecciones" },
+    details: { to: stepLink("template"), label: "Plantillas" },
+  }[step];
+
   const collection = collections.find((c) => String(c.id) === collectionId);
   // Precio más bajo de cada colección, para orientar antes de entrar.
   const priceFrom = (c) => {
@@ -97,7 +109,7 @@ export default function GiftWizardPage() {
   return (
     <div className="adm-page">
       <PageHeader
-        back={step === "collection" ? { to: "/admin/gifts", label: "Regalos" } : undefined}
+        back={back}
         title={
           step === "collection" ? "¿Qué quieres regalar?" : step === "template" ? "Elige la experiencia" : "¿Para quién es?"
         }

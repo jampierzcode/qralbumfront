@@ -1129,6 +1129,8 @@ button.adm-row:hover {
 /* ── Editor ────────────────────────────────────────────────────────────── */
 .adm-editor {
   display: grid;
+  /* minmax(0, …): un título largo se recorta en vez de ensanchar la página. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   height: 100vh;
   height: 100dvh;
@@ -1226,9 +1228,20 @@ button.adm-row:hover {
     padding: 8px 10px;
   }
 
-  .adm-editor__back span,
+  /* Se oculta sólo el texto: el ícono de Ant Design también es un <span>. */
+  .adm-editor__back > span:not(.anticon),
   .adm-editor__desktop-only {
     display: none !important;
+  }
+
+  /* Sin texto, la flecha necesita un área cómoda para el dedo. */
+  .adm-editor__back {
+    flex: none;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--adm-text) !important;
+    font-size: 18px;
   }
 
   /* En móvil sólo cabe una etiqueta: se queda la más informativa (la última). */
@@ -1241,7 +1254,7 @@ button.adm-row:hover {
   }
 
   .adm-editor__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .adm-editor__tabs {
